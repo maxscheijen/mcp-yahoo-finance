@@ -181,9 +181,10 @@ def generate_tool(func: Any) -> Tool:
 
 
 def validate_symbol(symbol: str) -> str:
-    if not symbol or not isinstance(symbol, str):
+    normalized = symbol.strip() if isinstance(symbol, str) else ""
+    if not normalized:
         raise ValueError("Symbol must be a non-empty string")
-    return symbol.upper().strip()
+    return normalized.upper()
 
 
 def validate_date(date_str: str, param_name: str = "date") -> str:

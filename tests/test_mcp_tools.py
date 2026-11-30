@@ -319,6 +319,7 @@ def test_tools_return_consistent_no_data_errors(
     "method, arguments",
     [
         ("get_current_stock_price", {"symbol": ""}),
+        ("get_current_stock_price", {"symbol": " \t\n"}),
         ("get_rich_quote", {"symbol": ""}),
         ("get_company_overview", {"symbol": ""}),
         ("get_stock_price_by_date", {"symbol": "AAPL", "date": "01-02-2025"}),
